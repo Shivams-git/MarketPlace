@@ -21,9 +21,9 @@ Spring Boot REST API for an independent makers marketplace supporting product di
 - Java 17 (Spring Boot 4.1.2)
 - Spring WebMVC, Spring Data JPA, Spring Security, Bean Validation
 - JJWT 0.13.0 (HS256)
-- H2 (zero-setup local dev & integration tests) & PostgreSQL 16 (Docker / `postgres` profile)
+- H2 (zero-setup local dev & integration tests) & PostgreSQL 16 (`postgres` profile)
 - Springdoc OpenAPI / Swagger UI
-- Docker & GitHub Actions CI
+- GitHub Actions CI
 
 ## Local Setup & Running
 
@@ -44,11 +44,23 @@ On Windows PowerShell:
 - OpenAPI spec: `http://localhost:8080/v3/api-docs`
 - H2 Console: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:makersdb`, user: `sa`, blank password)
 
-### Option 2: Docker Compose (PostgreSQL 16 + API)
+### Option 2: Local PostgreSQL 16
 
-```bash
-docker compose up --build
+Create a PostgreSQL database named `makersdb`, then run the helper script:
+
+```powershell
+.\run-postgres.ps1
 ```
+
+The script prompts for the PostgreSQL password and starts the API with the `postgres`
+profile. You can also supply connection values explicitly:
+
+```powershell
+.\run-postgres.ps1 -Username postgres -Database makersdb -Port 5432 -Password 'YOUR_PASSWORD'
+```
+
+The database password is only stored in the current process environment; it is not written
+to source files.
 
 ## Running Tests
 
@@ -115,6 +127,3 @@ Integration tests cover:
 - `PATCH /api/notifications/{id}/read` — Mark notification read
 - `POST /api/notifications/read-all` — Mark all notifications read
 
-## Postman Collection
-
-Import [`postman/Independent_Makers_Marketplace.postman_collection.json`](postman/Independent_Makers_Marketplace.postman_collection.json) into Postman to run the full end-to-end ceramics checkout and shipping notification demo against `http://localhost:8080`.
